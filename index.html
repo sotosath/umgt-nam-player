@@ -6,196 +6,53 @@ html
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 8px;
-    background: transparent;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    color: #f0f0f0;
-  }
-  .umgt-wasm-player {
-    background: #111215;
-    border: 1px solid #2b2e36;
-    border-radius: 14px;
-    padding: 24px 20px;
-    max-width: 820px;
-    margin: 0 auto;
-    box-shadow: 0 12px 35px rgba(0,0,0,0.65);
-  }
-  .umgt-wp-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 18px;
-    border-bottom: 1px solid #22252c;
-    padding-bottom: 14px;
-  }
-  .umgt-wp-title {
-    font-size: 20px;
-    font-weight: 800;
-    margin: 0;
-    color: #ffffff;
-  }
-  .umgt-wp-title span {
-    color: #e63946;
-  }
-  .umgt-wp-badge {
-    background: rgba(230, 57, 70, 0.16);
-    color: #ff5a67;
-    border: 1px solid rgba(230, 57, 70, 0.4);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 20px;
-    text-transform: uppercase;
-  }
-  .umgt-wp-models {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-    gap: 9px;
-    margin-bottom: 18px;
-  }
-  .umgt-model-btn {
-    background: #181a20;
-    border: 1px solid #2e323c;
-    color: #d8dce3;
-    padding: 11px 9px;
-    border-radius: 9px;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.15s;
-  }
-  .umgt-model-btn:hover {
-    border-color: #e63946;
-    color: #ffffff;
-  }
-  .umgt-model-btn.active {
-    background: #e63946;
-    border-color: #ff5a67;
-    color: #ffffff;
-    box-shadow: 0 0 15px rgba(230, 57, 70, 0.35);
-  }
-  .umgt-model-btn span {
-    display: block;
-    font-size: 11px;
-    font-weight: 400;
-    opacity: 0.85;
-    margin-top: 3px;
-  }
-  .umgt-wp-controls {
-    background: #17191f;
-    border: 1px solid #292c35;
-    border-radius: 10px;
-    padding: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .umgt-wp-play {
-    background: #ffffff;
-    color: #111215;
-    border: none;
-    padding: 11px 22px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform 0.15s;
-  }
-  .umgt-wp-play:hover {
-    transform: scale(1.03);
-  }
-  .umgt-wp-knobs {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-  .umgt-knob-group {
-    display: flex;
-    flex-direction: column;
-    font-size: 12px;
-    color: #9aa0a6;
-  }
-  .umgt-knob-group input[type="range"] {
-    accent-color: #e63946;
-    cursor: pointer;
-  }
-  .umgt-cab-toggle {
-    background: #23262f;
-    border: 1px solid #353946;
-    color: #ffffff;
-    padding: 8px 14px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .umgt-cab-toggle.on {
-    background: #1f3a29;
-    border-color: #2f5e41;
-    color: #4ade80;
-  }
-  .umgt-wp-status {
-    font-size: 12px;
-    color: #8e949e;
-    margin-top: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .umgt-wp-cta {
-    background: #e63946;
-    color: #ffffff;
-    text-decoration: none;
-    padding: 9px 16px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 700;
-  }
+  body { margin: 0; padding: 8px; background: transparent; font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #f0f0f0; }
+  .umgt-wasm-player { background: #111215; border: 1px solid #2b2e36; border-radius: 14px; padding: 24px 20px; max-width: 820px; margin: 0 auto; box-shadow: 0 12px 35px rgba(0,0,0,0.65); }
+  .umgt-wp-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; border-bottom: 1px solid #22252c; padding-bottom: 14px; }
+  .umgt-wp-title { font-size: 20px; font-weight: 800; margin: 0; color: #ffffff; }
+  .umgt-wp-title span { color: #e63946; }
+  .umgt-wp-badge { background: rgba(230, 57, 70, 0.16); color: #ff5a67; border: 1px solid rgba(230, 57, 70, 0.4); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
+  .umgt-wp-models { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 9px; margin-bottom: 18px; }
+  .umgt-model-btn { background: #181a20; border: 1px solid #2e323c; color: #d8dce3; padding: 11px 9px; border-radius: 9px; font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.15s; }
+  .umgt-model-btn:hover { border-color: #e63946; color: #ffffff; }
+  .umgt-model-btn.active { background: #e63946; border-color: #ff5a67; color: #ffffff; box-shadow: 0 0 15px rgba(230, 57, 70, 0.35); }
+  .umgt-model-btn span { display: block; font-size: 11px; font-weight: 400; opacity: 0.85; margin-top: 3px; }
+  .umgt-wp-controls { background: #17191f; border: 1px solid #292c35; border-radius: 10px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .umgt-wp-play { background: #ffffff; color: #111215; border: none; padding: 11px 22px; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .umgt-wp-knobs { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .umgt-knob-group { display: flex; flex-direction: column; font-size: 12px; color: #9aa0a6; }
+  .umgt-knob-group input[type="range"] { accent-color: #e63946; cursor: pointer; }
+  .umgt-cab-toggle { background: #23262f; border: 1px solid #353946; color: #ffffff; padding: 8px 14px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .umgt-cab-toggle.on { background: #1f3a29; border-color: #2f5e41; color: #4ade80; }
+  .umgt-wp-status { font-size: 12px; color: #8e949e; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .umgt-wp-cta { background: #e63946; color: #ffffff; text-decoration: none; padding: 9px 16px; border-radius: 7px; font-size: 13px; font-weight: 700; }
 </style>
 </head>
 <body>
-
 <div class="umgt-wasm-player">
   <div class="umgt-wp-header">
     <h3 class="umgt-wp-title"><span>LIVE</span> BROWSER NAM DSP PLAYER</h3>
     <span class="umgt-wp-badge">Real-Time WebAssembly Engine</span>
   </div>
-
   <div class="umgt-wp-models" id="modelButtons"></div>
-
   <div class="umgt-wp-controls">
     <button class="umgt-wp-play" id="wasmPlayBtn">▶ Play Live DI Riff</button>
-
     <div class="umgt-wp-knobs">
       <div class="umgt-knob-group">
         <label>Input Gain: <strong id="gainVal">0 dB</strong></label>
         <input type="range" id="gainSlider" min="-12" max="12" value="0" step="1">
       </div>
-
       <button class="umgt-cab-toggle on" id="cabBtn">Cab IR: ON (Bogner V30)</button>
     </div>
   </div>
-
   <div class="umgt-wp-status">
     <span id="statusText">Select an amp above and click Play to audition on the live DI riff.</span>
     <a href="https://www.ultimatemetalguitartones.com/store?catId=24&page=1&perPage=16" target="_blank" class="umgt-wp-cta">Get Full Packs (30% OFF: XMAS2026) →</a>
   </div>
 </div>
-
 <script type="module">
   const DI_AUDIO_URL = "./di-riff.wav";
   const CAB_IR_URL   = "./C_Bogner_V30.wav";
-
   const demoModels = [
     { name: "Fortin Cali", sub: "High-Gain Mod", url: "./Fortin-Cali.nam" },
     { name: "Mesa JP2C CH3", sub: "Petrucci Mark Tone", url: "./Mesa-JP2C.nam" },
@@ -210,20 +67,8 @@ html
     { name: "JMP 2203 Folkesson", sub: "Metal 1 Switch", url: "./JMP-2203-Folkesson-Metal.nam" },
     { name: "Mesa Mark III", sub: "Red Stripe Thrash", url: "./Mesa-Mark-III.nam" }
   ];
-
-  let audioCtx = null;
-  let ampNode = null;
-  let convolverNode = null;
-  let dryGain = null;
-  let wetGain = null;
-  let inputGainNode = null;
-  let diBuffer = null;
-  let sourceNode = null;
-  let isPlaying = false;
-  let cabEnabled = true;
-  let selectedIdx = 0;
-  let namLib = null;
-
+  let audioCtx, ampNode, convolverNode, dryGain, wetGain, inputGainNode, diBuffer, sourceNode, namLib;
+  let isPlaying = false, cabEnabled = true, selectedIdx = 0;
   const btnContainer = document.getElementById('modelButtons');
   const statusText = document.getElementById('statusText');
   const playBtn = document.getElementById('wasmPlayBtn');
@@ -240,50 +85,39 @@ html
 
   async function fetchAudioBuffer(ctx, url) {
     const res = await fetch(url);
-    if (!res.ok) throw new Error(`File not found: ${url} (${res.status})`);
-    const arr = await res.arrayBuffer();
-    return await ctx.decodeAudioData(arr);
+    if (!res.ok) throw new Error(`File not found: ${url}`);
+    return await ctx.decodeAudioData(await res.arrayBuffer());
   }
 
   async function initEngine() {
-    statusText.textContent = "Step 1/4: Loading NAM WASM module...";
+    statusText.textContent = "Step 1/4: Loading NAM WASM engine...";
     namLib = await import('https://esm.sh/neural-amp-modeler-wasm');
-
-    statusText.textContent = "Step 2/4: Initializing AudioContext (48kHz)...";
+    statusText.textContent = "Step 2/4: Starting AudioContext...";
     audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
     const engine = await namLib.NamEngine.attach(audioCtx);
     ampNode = await engine.createNode();
-
     statusText.textContent = "Step 3/4: Loading DI Riff & Bogner V30 IR...";
     diBuffer = await fetchAudioBuffer(audioCtx, DI_AUDIO_URL);
     const irBuffer = await fetchAudioBuffer(audioCtx, CAB_IR_URL);
-
     convolverNode = audioCtx.createConvolver();
     convolverNode.buffer = irBuffer;
-
     inputGainNode = audioCtx.createGain();
     dryGain = audioCtx.createGain();
     wetGain = audioCtx.createGain();
     dryGain.gain.value = 0;
     wetGain.gain.value = 1;
-
-    // Routing: inputGain -> NAM Amp -> (Wet Convolver OR Dry DI) -> Output
     inputGainNode.connect(ampNode);
     ampNode.connect(convolverNode);
     convolverNode.connect(wetGain);
     ampNode.connect(dryGain);
     wetGain.connect(audioCtx.destination);
     dryGain.connect(audioCtx.destination);
-
     statusText.textContent = `Step 4/4: Loading ${demoModels[selectedIdx].name}...`;
-    const modelData = await namLib.fetchModel(demoModels[selectedIdx].url);
-    await ampNode.loadModel(modelData);
+    await ampNode.loadModel(await namLib.fetchModel(demoModels[selectedIdx].url));
   }
 
   function startLoop() {
-    if (sourceNode) {
-      try { sourceNode.stop(); } catch(e) {}
-    }
+    if (sourceNode) { try { sourceNode.stop(); } catch(e) {} }
     sourceNode = audioCtx.createBufferSource();
     sourceNode.buffer = diBuffer;
     sourceNode.loop = true;
@@ -293,12 +127,8 @@ html
 
   playBtn.addEventListener('click', async () => {
     try {
-      if (!audioCtx) {
-        await initEngine();
-      }
-      if (audioCtx.state === 'suspended') {
-        await audioCtx.resume();
-      }
+      if (!audioCtx) await initEngine();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
       if (!isPlaying) {
         startLoop();
         isPlaying = true;
@@ -310,22 +140,37 @@ html
         playBtn.textContent = "▶ Play Live DI Riff";
         statusText.textContent = "Paused.";
       }
-    } catch (err) {
-      statusText.textContent = "Error: " + err.message;
-      console.error(err);
-    }
+    } catch (err) { statusText.textContent = "Error: " + err.message; }
   });
 
   async function selectDemoModel(index, btnEl) {
     selectedIdx = index;
     document.querySelectorAll('.umgt-model-btn').forEach(b => b.classList.remove('active'));
     btnEl.classList.add('active');
-
     if (ampNode && namLib) {
       try {
         statusText.textContent = `Swapping to ${demoModels[index].name}...`;
-        const modelData = await namLib.fetchModel(demoModels[index].url);
-        await ampNode.loadModel(modelData);
+        await ampNode.loadModel(await namLib.fetchModel(demoModels[index].url));
         statusText.textContent = `Running live: ${demoModels[index].name}`;
-      } catch (err) {
-Use code with caution.
+      } catch (err) { statusText.textContent = "Model error: " + err.message; }
+    }
+  }
+
+  gainSlider.addEventListener('input', (e) => {
+    const db = e.target.value;
+    document.getElementById('gainVal').textContent = `${db > 0 ? '+' + db : db} dB`;
+    if (inputGainNode) inputGainNode.gain.value = Math.pow(10, db / 20);
+  });
+
+  cabBtn.addEventListener('click', () => {
+    cabEnabled = !cabEnabled;
+    cabBtn.textContent = cabEnabled ? "Cab IR: ON (Bogner V30)" : "Cab IR: OFF (Raw DI)";
+    cabBtn.classList.toggle('on', cabEnabled);
+    if (wetGain && dryGain) {
+      wetGain.gain.value = cabEnabled ? 1 : 0;
+      dryGain.gain.value = cabEnabled ? 0 : 1;
+    }
+  });
+</script>
+</body>
+</html>
