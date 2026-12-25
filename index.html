@@ -193,8 +193,6 @@ html
 </div>
 
 <script type="module">
-  import { Chain, IrNode, NamEngine, fetchIr, fetchModel } from 'https://cdn.jsdelivr.net/npm/neural-amp-modeler-wasm/+esm';
-
   const DI_AUDIO_URL = "./di-riff.wav";
   const CAB_IR_URL   = "./C_Bogner_V30.wav";
 
@@ -214,14 +212,17 @@ html
   ];
 
   let audioCtx = null;
-  let engine = null;
   let ampNode = null;
-  let cabNode = null;
-  let chain = null;
-  let diElement = null;
+  let convolverNode = null;
+  let dryGain = null;
+  let wetGain = null;
+  let inputGainNode = null;
+  let diBuffer = null;
+  let sourceNode = null;
   let isPlaying = false;
   let cabEnabled = true;
   let selectedIdx = 0;
+  let namLib = null;
 
   const btnContainer = document.getElementById('modelButtons');
   const statusText = document.getElementById('statusText');
@@ -237,33 +238,57 @@ html
     btnContainer.appendChild(b);
   });
 
+  async function fetchAudioBuffer(ctx, url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`File not found: ${url} (${res.status})`);
+    const arr = await res.arrayBuffer();
+    return await ctx.decodeAudioData(arr);
+  }
+
   async function initEngine() {
-    try {
-      statusText.textContent = "Loading WebAssembly NAM Engine & DI track...";
-      audioCtx = new AudioContext();
-      engine = await NamEngine.attach(audioCtx);
-      ampNode = await engine.createNode();
-      cabNode = new IrNode(audioCtx);
+    statusText.textContent = "Step 1/4: Loading NAM WASM module...";
+    namLib = await import('https://esm.sh/neural-amp-modeler-wasm');
 
-      const irBuffer = await fetchIr(audioCtx, CAB_IR_URL);
-      cabNode.load(irBuffer);
+    statusText.textContent = "Step 2/4: Initializing AudioContext (48kHz)...";
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
+    const engine = await namLib.NamEngine.attach(audioCtx);
+    ampNode = await engine.createNode();
 
-      const modelData = await fetchModel(demoModels[selectedIdx].url);
-      await ampNode.loadModel(modelData);
+    statusText.textContent = "Step 3/4: Loading DI Riff & Bogner V30 IR...";
+    diBuffer = await fetchAudioBuffer(audioCtx, DI_AUDIO_URL);
+    const irBuffer = await fetchAudioBuffer(audioCtx, CAB_IR_URL);
 
-      chain = new Chain(audioCtx, [ampNode, cabNode]);
-      chain.output.connect(audioCtx.destination);
+    convolverNode = audioCtx.createConvolver();
+    convolverNode.buffer = irBuffer;
 
-      diElement = new Audio(DI_AUDIO_URL);
-      diElement.loop = true;
+    inputGainNode = audioCtx.createGain();
+    dryGain = audioCtx.createGain();
+    wetGain = audioCtx.createGain();
+    dryGain.gain.value = 0;
+    wetGain.gain.value = 1;
 
-      const source = audioCtx.createMediaElementSource(diElement);
-      source.connect(chain.input);
-      statusText.textContent = `Running live: ${demoModels[selectedIdx].name}`;
-    } catch (err) {
-      statusText.textContent = "Error: " + err.message;
-      console.error(err);
+    // Routing: inputGain -> NAM Amp -> (Wet Convolver OR Dry DI) -> Output
+    inputGainNode.connect(ampNode);
+    ampNode.connect(convolverNode);
+    convolverNode.connect(wetGain);
+    ampNode.connect(dryGain);
+    wetGain.connect(audioCtx.destination);
+    dryGain.connect(audioCtx.destination);
+
+    statusText.textContent = `Step 4/4: Loading ${demoModels[selectedIdx].name}...`;
+    const modelData = await namLib.fetchModel(demoModels[selectedIdx].url);
+    await ampNode.loadModel(modelData);
+  }
+
+  function startLoop() {
+    if (sourceNode) {
+      try { sourceNode.stop(); } catch(e) {}
     }
+    sourceNode = audioCtx.createBufferSource();
+    sourceNode.buffer = diBuffer;
+    sourceNode.loop = true;
+    sourceNode.connect(inputGainNode);
+    sourceNode.start(0);
   }
 
   playBtn.addEventListener('click', async () => {
@@ -275,16 +300,19 @@ html
         await audioCtx.resume();
       }
       if (!isPlaying) {
-        await diElement.play();
+        startLoop();
         isPlaying = true;
         playBtn.textContent = "❚❚ Pause DI Riff";
+        statusText.textContent = `Running live: ${demoModels[selectedIdx].name}`;
       } else {
-        diElement.pause();
+        if (sourceNode) sourceNode.stop();
         isPlaying = false;
         playBtn.textContent = "▶ Play Live DI Riff";
+        statusText.textContent = "Paused.";
       }
     } catch (err) {
-      statusText.textContent = "Playback error: " + err.message;
+      statusText.textContent = "Error: " + err.message;
+      console.error(err);
     }
   });
 
@@ -293,35 +321,11 @@ html
     document.querySelectorAll('.umgt-model-btn').forEach(b => b.classList.remove('active'));
     btnEl.classList.add('active');
 
-    if (ampNode) {
+    if (ampNode && namLib) {
       try {
-        statusText.textContent = `Swapping model to ${demoModels[index].name}...`;
-        const modelData = await fetchModel(demoModels[index].url);
+        statusText.textContent = `Swapping to ${demoModels[index].name}...`;
+        const modelData = await namLib.fetchModel(demoModels[index].url);
         await ampNode.loadModel(modelData);
         statusText.textContent = `Running live: ${demoModels[index].name}`;
       } catch (err) {
-        statusText.textContent = "Model load error: " + err.message;
-      }
-    }
-  }
-
-  gainSlider.addEventListener('input', (e) => {
-    const db = e.target.value;
-    document.getElementById('gainVal').textContent = `${db > 0 ? '+' + db : db} dB`;
-    if (ampNode) {
-      ampNode.inputGain.value = Math.pow(10, db / 20);
-    }
-  });
-
-  cabBtn.addEventListener('click', () => {
-    cabEnabled = !cabEnabled;
-    cabBtn.textContent = cabEnabled ? "Cab IR: ON (Bogner V30)" : "Cab IR: OFF (Raw DI)";
-    cabBtn.classList.toggle('on', cabEnabled);
-    if (cabNode) {
-      cabNode.setMix(cabEnabled ? 1.0 : 0.0);
-    }
-  });
-</script>
-</body>
-</html>
 Use code with caution.
